@@ -57,8 +57,26 @@
 \bigskip
 
 
-On mesure les pertes dans un volume de metal mis sous forme de tore, afin de caractériser l'influence de la fréquence de découpage d'une MLI sur celles-ci.  
-Le montage expérimental est donc composés de deux solénoïdes de 100 spires chacun autour du tore ainsi qu'un générateur AC qu'on peut intervertir avec un DC découpé par une MLI. 
+\subsection{Mise en contexte}
+
+\bigskip
+
+Une grande partie des systèmes électriques actuels sont alimentés par des convertisseurs statiques, car une batterie délivre en général une tension continue alors que la plupart des systèmes électriques sont alimentés en courant alternatif. De plus, une MLI permet de modifier la fréquence ou l'amplitude du signal d'entrée très rapidement, avec ses transistors fonctionnant en tout-ou-rien, permettant d'avoir un produit $v*i$ très faible et donc un meilleur rendement. 
+
+\bigskip
+
+De plus, la manière actuelle pour caractériser les pertes dans un matériau ferromagnétique est de l'exciter avec une tension sinusoïdale et de mesures ses pertes. 
+Or la MLI engendre des signaux d'excitation presque sinusoïdaux mais pas totalement, et donc des pertes supplémentaires non prises en compte par    les industriels dans leurs catalogues de caractérisation. 
+Il est donc important de caractériser les pertes dans un matériau ferromagnétique en fonction de la fréquence de découpage de la MLI afin de mieux prédire les pertes. 
+
+\bigskip
+
+\subsection{Montage expérimental}
+
+\bigskip
+
+On s'intéressera pour commencer par caractériser les pertes dans un volume de metal mis sous forme cylindrique creux, afin de caractériser l'influence de la fréquence de découpage d'une MLI sur celui-ci.  
+Le montage expérimental est donc composés de deux solénoïdes de 100 spires chacun autour du cylindre ainsi qu'un générateur AC qu'on peut intervertir avec un DC découpé par une MLI. 
 
 \begin{figure}[H]
     \centering
@@ -69,10 +87,7 @@ Le montage expérimental est donc composés de deux solénoïdes de 100 spires c
 
 \bigskip
 
-On utilise aussi un amplificateur 
-
-
-Cependant les irregularité de cette tension sont répercutées sur le champ d'induction B qui engendrent des zones de pertes supplémentaires sur l'hystérésis B(H). 
+Les irregularité de cette tension sont répercutées sur le champ d'induction B qui engendrent des zones de pertes supplémentaires sur l'hystérésis B(H). 
 On se retrouve avec des boucles mineures sur l'hystérésis du matériau : 
 
 \bigskip
@@ -92,7 +107,7 @@ Et étant donné que
 
 \bigskip
 
-Alors la présence de surfaces supplémentaires vient créer des pertes. 
+Alors la présence de surfaces supplémentaires résulte en des pertes supplémentaires.
 
 \bigskip
 
@@ -106,10 +121,11 @@ avec $F_e$ la fréquence de découpage (du signal triangulaire) et $F$ la fréqu
 
 \bigskip
 
+\subsection{Premières mesures et observations}
+
+\bigskip
+
 On peut tout d'abord constater l'évolution de la taille des boucles mineures, ainsi que la largeur de l'hystérésis en fonction de $m_f$ :
-
-\newpage
-
 
 
 \begin{figure}[H]
