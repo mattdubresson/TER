@@ -1,0 +1,151 @@
+\documentclass[a4paper,12pt,notitlepage,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[greek,english,french]{babel}
+\usepackage[cyr]{aeguill}
+\usepackage{enumitem}
+\usepackage{float}
+\AtBeginDocument{
+   \renewcommand\tablename{\textsc{Tableau}}
+   \renewcommand\figurename{\textsc{Figure}}
+}
+\usepackage{subcaption}
+\usepackage{graphicx}          
+\usepackage{tabularx} 
+\usepackage{multirow}   
+\usepackage{color}
+\definecolor{ENSblue}{RGB}{0,119,139}
+\usepackage[backref=true,colorlinks=true,linkcolor=ENSblue,urlcolor=ENSblue]{hyperref}
+\addtolength{\textwidth}{4cm}
+\addtolength{\oddsidemargin}{-2cm}
+\addtolength{\topmargin}{-1.8cm}
+\addtolength{\textheight}{3.6cm}
+\usepackage{verbatim}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{amsmath,amssymb}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\author{Matteo Dubresson} 
+\title{TER}
+\date{\today}
+\pagestyle{plain}
+\begin{document}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{TER} % à gauche
+\fancyhead[R]{Matteo Dubresson} % à droite
+\fancyfoot[C]{\thepage} % numéro de page centré
+\maketitle
+\vspace{1 cm}
+\begin{center}
+--  \today~ --
+\end{center}
+\vspace{1 cm}
+\tableofcontents
+
+
+\maketitle
+
+\newpage
+
+\maketitle
+
+\section{Introduction}
+
+\bigskip
+
+
+On mesure les pertes dans un volume de metal mis sous forme de tore, afin de caractériser l'influence de la fréquence de découpage d'une MLI sur celles-ci.  
+Le montage expérimental est donc composés de deux solénoïdes de 100 spires chacun autour du tore ainsi qu'un générateur AC qu'on peut intervertir avec un DC découpé par une MLI. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{35446.jpg}
+    \caption{Schéma du montage expérimental}
+    \label{fig:placeholder}
+\end{figure}
+
+\bigskip
+
+On utilise aussi un amplificateur 
+
+
+Cependant les irregularité de cette tension sont répercutées sur le champ d'induction B qui engendrent des zones de pertes supplémentaires sur l'hystérésis B(H). 
+On se retrouve avec des boucles mineures sur l'hystérésis du matériau : 
+
+\bigskip
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{34981.jpg}
+    \caption{Hystérésis de $B(H)$ avec boucles mineures de pertes }
+    \label{fig:placeholder}
+\end{figure}
+
+\bigskip
+
+Et étant donné que
+
+\[W =\oint H dB\]
+
+\bigskip
+
+Alors la présence de surfaces supplémentaires vient créer des pertes. 
+
+\bigskip
+
+Comme c'est la MLI qui vient les créer, sa fréquence de découpage aura un impact sur l'allure des pertes. On peut définir un coefficient : 
+
+\[m_f=\frac{F_e}{F}\]
+
+\bigskip
+
+avec $F_e$ la fréquence de découpage (du signal triangulaire) et $F$ la fréquence du sinus de référence. Plus $m_f$ est grand, et plus le champ évoluera comme si il était exité par une tension sinusoidale, ce qui est censé réduire les pertes. Pour ce qui suit, on se placera toujours à $F=50~Hz$. 
+
+\bigskip
+
+On peut tout d'abord constater l'évolution de la taille des boucles mineures, ainsi que la largeur de l'hystérésis en fonction de $m_f$ :
+
+\newpage
+
+
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{hysteresis_mf_11_ma_0p95.png}
+        \caption{Hystérésis pour $m_f=11$}
+         \label{fig:10khz}
+    \end{minipage}
+    \vspace{0.5cm}
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{hystereris_mf_251_ma_0p95.png}
+        \caption{Hystérésis pour $m_f=251$}
+        \label{fig:70khz}
+    \end{minipage}
+\end{figure}
+
+
+
+
+\bigskip
+
+Puis en faisant varier $m_f$ de 11 à 251, on peut observer l'évolution des pertes en $mJ/kg$ en fonction de ce paramètre :
+
+\bigskip
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.10\linewidth]{courbe_mf_1T_50Hz_ma_095.png}
+    \caption{Energie massique perdue }
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+
+\end{document}
