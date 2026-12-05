@@ -86,15 +86,20 @@ Le montage expérimental est donc composés de deux solénoïdes de 100 spires c
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\linewidth]{schema_mli.jpg}
+    \includegraphics[width=0.55\linewidth]{real_image.jpg}
     \caption{Schéma du montage expérimental avec exitation MLI}
     \label{fig:placeholder}
 \end{figure}
 
+\newpage
 
 \bigskip
 
-L'amplificateur sur le schéma est un classe A mis après l'étage à découpage de classe D. Un des intérets notoire d'un amplificateur de classe D est qu'il commute ses transistors en tout-ou-rien, ce qui permet d'avoir un produit $v*i$ très faible et donc un meilleur rendement, là ou un amplificateur de classe A garde une tension aux bornes de ses transistors, ce qui le fait chauffer beaucoup et donc avoir un mauvais rendement. 
+Il faut bien comprendre ici que nous n'utilisons pas de vraie MLI mais en générant une forme d'onde MLI avec un GBF qu'on amplifie linéairement. Si on utilisait un vrai amplificateur à découpage, on aurait les fronts très raides de commutations qui exciteraient les capas et inductances parasites du montage, ce qui brouilleraient les sondes de l'oscilloscope de pics de tensions parasites. 
+
+\bigskip
+
+De plus, l'amplificateur sur le schéma est un classe A mis après l'étage à découpage de classe D. Un des intérets notoire d'un amplificateur de classe D est qu'il commute ses transistors en tout-ou-rien, là ou un amplificateur de classe A garde une tension aux bornes de ses transistors, ce qui le fait chauffer beaucoup et donc avoir un mauvais rendement. 
 
 \bigskip
 
@@ -131,6 +136,33 @@ Comme c'est la MLI qui vient les créer, sa fréquence de découpage aura un imp
 avec $F_e$ la fréquence de découpage (du signal triangulaire) et $F$ la fréquence du sinus de référence. Plus $m_f$ est grand, et plus le champ évoluera comme si il était exité par une tension sinusoidale, ce qui est censé réduire les pertes. Pour ce qui suit, on se placera toujours à $F=50~Hz$. 
 
 \newpage
+
+\subsection{Traitement des données}
+
+\bigskip
+
+Ce montage expérimental nous permet donc de mesurer des tensions, sur les deux solénoïdes, mais ne nous donne pas directement le champ d'induction $B$ et le champ magnétique $H$. Il faut donc passer par un traitement des données pour obtenir ces grandeurs.
+
+\bigskip
+
+Pour obtenir le champ magnétique $H$, c'est grâce à la résistance placée en série avec le solénoïde d'excitation (résistance de shunt)que l'on peut mesurer le courant qui traverse le solénoïde, car par le théorème d'ampère : 
+
+\[\boxed{
+H(t)=\frac{N_1}{l~R}~i(t)}
+\]
+
+\bigskip
+
+Pour obtenir le champ d'induction $B$, d'après la loide Faraday sur le deuxième solénoïde, on a :
+$
+e(t)=-N_2~S~\frac{dB(t)}{dt}
+$
+
+Et ainsi en intégrant numériquement : 
+
+\[
+\boxed{B(t)=-\frac{1}{N_2~S}\int e(t) dt}
+\]
 
 \subsection{Mesures des hystérésis}
 
@@ -177,7 +209,7 @@ On peut à présent faire varier $m_f$ de 11 à 251, on peut observer l'évoluti
 
 \bigskip
 
-Le protocole est le suivant : on applique une tension sinusoïdale de $50~Hz$, on mesure la tension de sortie pour différentes valeurs de $m_f$, puis on calcule les pertes par cycle d'hystérésis.
+A chaque fois qu'on réalise une mesure de pertes, on utilise d'abord un signal sinusoïdal à $50~Hz$ en entrée pour avoir une référence de pertes, puis on utilise un signal MLI à $50~Hz$ en faisant varier $m_f$. Cela nous donne donc une droite constante de référence de pertes pour une exitation sinusoïdale, et une courbe de pertes en fonction de $m_f$ pour l'excitation MLI, que l'on retrouve sur la figure ci-dessous. En faisant cette démarche, cela nous permet donc de calculer facilement l'incertitude sur les pertes sinus, puis on approxime que celles pour l'excitation MLI sont de même ordre de grandeur.  
 
 \bigskip
 

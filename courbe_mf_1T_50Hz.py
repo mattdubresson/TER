@@ -48,18 +48,14 @@ mli=[
 
 moy_sinus = sum(sinus) / len(sinus)
 
-ettendue_sinus = max(sinus) - min(sinus)
+ecart_type_sinus = np.sqrt(np.sum([(x - moy_sinus)**2 for x in sinus]) / len(sinus))
 
-erreur_sinus = ettendue_sinus / (2*np.sqrt(6))
-
-L=[erreur_sinus]*len(sinus) 
-
-print(L)
+erreur_sinus = ecart_type_sinus
 
 plt.scatter(mf, sinus, s=15,label='pertes sinus', color='blue') 
-plt.errorbar (mf , sinus , yerr =L, ecolor = "#020103" , capsize = 4 , elinewidth =2 , capthick = 2 , fmt = "none" )
+plt.errorbar (mf , sinus , yerr =erreur_sinus, ecolor = "#020103" , capsize = 4 , elinewidth =2 , capthick = 2 , fmt = "none" )
 plt.scatter(mf, mli, s=15,label='pertes MLI', color='red')
-plt.errorbar (mf , mli , yerr =L, ecolor = "#020103" , capsize = 4 , elinewidth =2 , capthick = 2 , fmt = "none" )
+plt.errorbar (mf , mli , yerr =erreur_sinus, ecolor = "#020103" , capsize = 4 , elinewidth =2 , capthick = 2 , fmt = "none" )
 plt.axhline(y=moy_sinus, color='blue', linestyle='--', label='moyenne sinus')
 plt.title('Perte en fonction du rapport de modulation')
 plt.xlabel('Rapport de modulation (s.u.)')
