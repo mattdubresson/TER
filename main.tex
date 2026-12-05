@@ -79,14 +79,26 @@ Le montage expérimental est donc composés de deux solénoïdes de 100 spires c
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{35446.jpg}
-    \caption{Schéma du montage expérimental}
+    \includegraphics[width=0.55\linewidth]{35446.jpg}
+    \caption{Schéma du montage expérimental avec exitation sinusoïdale}
     \label{fig:placeholder}
 \end{figure}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\linewidth]{schema_mli.jpg}
+    \caption{Schéma du montage expérimental avec exitation MLI}
+    \label{fig:placeholder}
+\end{figure}
+
+
 \bigskip
 
-Les irregularité de cette tension sont répercutées sur le champ d'induction B qui engendrent des zones de pertes supplémentaires sur l'hystérésis B(H). 
+L'amplificateur sur le schéma est un classe A mis après l'étage à découpage de classe D. Un des intérets notoire d'un amplificateur de classe D est qu'il commute ses transistors en tout-ou-rien, ce qui permet d'avoir un produit $v*i$ très faible et donc un meilleur rendement, là ou un amplificateur de classe A garde une tension aux bornes de ses transistors, ce qui le fait chauffer beaucoup et donc avoir un mauvais rendement. 
+
+\bigskip
+
+Mais un inconvénient de l'amplificateur à découpage est que les irregularité de la tension sinusoïdale générée sont répercutées sur le champ d'induction B qui engendrent des zones de pertes supplémentaires sur l'hystérésis B(H). 
 On se retrouve avec des boucles mineures sur l'hystérésis du matériau : 
 
 \bigskip
@@ -118,9 +130,9 @@ Comme c'est la MLI qui vient les créer, sa fréquence de découpage aura un imp
 
 avec $F_e$ la fréquence de découpage (du signal triangulaire) et $F$ la fréquence du sinus de référence. Plus $m_f$ est grand, et plus le champ évoluera comme si il était exité par une tension sinusoidale, ce qui est censé réduire les pertes. Pour ce qui suit, on se placera toujours à $F=50~Hz$. 
 
-\bigskip
+\newpage
 
-\subsection{Premières mesures et observations}
+\subsection{Mesures des hystérésis}
 
 \bigskip
 
@@ -145,11 +157,27 @@ On peut tout d'abord constater l'évolution de la taille des boucles mineures, a
 \end{figure}
 
 
+\bigskip
 
+On remaque déjà que le cycle d'hystérésis est décalé horizontalement vers la gauche. Deux phénomènes peuvent décaler le cycle : 
 
 \bigskip
 
-Puis en faisant varier $m_f$ de 11 à 251, on peut observer l'évolution des pertes en $mJ/kg$ en fonction de ce paramètre :
+\begin{enumerate}
+    \item Ca peut être lié à une composante continue dans le courant d'excitation (due à l'ampli ou à une asymétrie du signal MLI), qui crée un champ magnétique continu permanent $H_0$. Il faut alors utiliser l'adaptateur d'impédance, car cela bloque la composante continue du courant et force le courant moyen à être nul. 
+    \item Ca peut être lié à une aimantation rémanente du noyau magnétique. Il faut donc démagnétiser le noyau avant la mesure, en appliquant un champ alternatif d'amplitude décroissante jusqu'à zéro pour ramener l'aimantation initiale à $(H=0, B=0)$.
+\end{enumerate}
+
+
+\subsection{Mesures des pertes}
+
+\bigskip
+
+On peut à présent faire varier $m_f$ de 11 à 251, on peut observer l'évolution des pertes en $mJ/kg$ en fonction de ce paramètre. 
+
+\bigskip
+
+Le protocole est le suivant : on applique une tension sinusoïdale de $50~Hz$, on mesure la tension de sortie pour différentes valeurs de $m_f$, puis on calcule les pertes par cycle d'hystérésis.
 
 \bigskip
 
@@ -159,6 +187,7 @@ Puis en faisant varier $m_f$ de 11 à 251, on peut observer l'évolution des per
     \caption{Energie massique perdue }
     \label{fig:placeholder}
 \end{figure}
+
 
 \bigskip
 
