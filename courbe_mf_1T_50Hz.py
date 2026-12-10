@@ -33,18 +33,45 @@ for lignes in lignes2:
     L6.append(float(a[2]))
 
 
+#premieres mesures : 1T 50 Hz ma = 0.95
+# mf=[
+#     11, 21, 31, 51, 71, 91, 111, 131, 141, 151, 181, 201, 231, 251,301]
 
-mf=[
-    11, 21, 31, 51, 71, 91, 111, 131, 141, 151, 181, 201, 231, 251
+# sinus=[
+#     29.9, 30.5, 30.1, 30.4, 30.4, 30.2, 30,
+#     30.2, 30.3, 30.1, 29.58, 30.05, 30.03, 30.07,30.08
+# ]
+# mli=[
+#     46.7376, 42.8653, 40.2073, 38.4016, 37.3624, 36.2334, 35.7478,
+#     35.4988, 35.0526, 34.6519, 34.2773, 33.9913, 33.7465, 33.9092,33.7
+# ]
+
+
+#deuxiemes mesures : 1T 50Hz ma = 0.8
+
+# mf = [
+# 11,51,101,151,201,251
+# ]
+# sinus = [
+# 30.12,30.16,30.03,29.94,30.02,30.18
+# ]
+# mli = [
+# 56,42.75,39.65,38.17,37.31,36.71
+# ]
+
+
+#troisiemes mesures : 1T 50Hz ma = 0.65
+
+mf = [
+11,51,101,151,201,251
 ]
-sinus=[
-    29.9, 30.5, 30.1, 30.4, 30.4, 30.2, 30,
-    30.2, 30.3, 30.1, 29.58, 30.05, 30.03, 30.07
+sinus = [
+30.7,30.14,30.17,30.08,30.19,30.17
 ]
-mli=[
-    46.7376, 42.8653, 40.2073, 38.4016, 37.3624, 36.2334, 35.7478,
-    35.4988, 35.0526, 34.6519, 34.2773, 33.9913, 33.7465, 33.9092
+mli = [
+73.36,52.138,46.56,44.14,42.49,41.44
 ]
+
 
 moy_sinus = sum(sinus) / len(sinus)
 
@@ -65,19 +92,21 @@ plt.legend()
 plt.show()
 
 
-plt.scatter(L1,L2,s=5)
-plt.grid()
-plt.xlabel('H (mA/m)')
-plt.ylabel('B (T)')
-plt.title('Hystérésis B(H) avec découpage MLI')
-plt.show()
+# plt.scatter(L1,L2,s=5)
+# plt.grid()
+# plt.xlabel('H (mA/m)')
+# plt.ylabel('B (T)')
+# plt.title('Hystérésis B(H) avec découpage MLI')
+# plt.show()
 
 
 
-plt.scatter(L4,L5,s=5)
-plt.grid()
-plt.xlabel('H (mA/m)')
-plt.ylabel('B (T)')
-plt.title('Hystérésis B(H) avec découpage MLI')
-plt.show()
+# plt.scatter(L4,L5,s=5)
+# plt.grid()
+# plt.xlabel('H (mA/m)')
+# plt.ylabel('B (T)')
+# plt.title('Hystérésis B(H) avec découpage MLI')
+# plt.show()
+
+
 
