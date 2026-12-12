@@ -222,7 +222,7 @@ A chaque fois qu'on réalise une mesure de pertes, on utilise d'abord un signal 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.10\linewidth]{courbe_mf_1T_50Hz_ma_095.png}
-    \caption{Energie massique perdue }
+    \caption{Energie massique perdue pour $m_a=0,95$}
     \label{fig:placeholder}
 \end{figure}
 
@@ -235,4 +235,173 @@ On observe ce à quoi on s'attendait : plus $m_f$ est grand, et plus les pertes 
 
 Cependant, on observe aussi que les pertes on beau tendre vers une valeur limite, celle-ci est plus élevée que les pertes liées à une excitation sinusoïdale. On peut donc en conclure que la MLI engendre des pertes supplémentaires, même pour des fréquences de découpage très élevées. 
 
+\bigskip
+
+Il advient à présent de comprendre mathématiquement d'où proviennent ces pertes. 
+
+
+\newpage
+
+\subsection{Explication de l'allure des pertes}
+
+\bigskip
+
+Sur une p\'eriode fondamentale $T_1=\frac{1}{f_1}$ , l'\'energie massique perdue par cycle dans un mat\'eriau magn\'etique de masse volumique $\rho$ s'\'ecrit :
+
+
+\[
+w_m = \frac{1}{\rho}\int_{0}^{T_1} H(t)\,\frac{dB(t)}{dt}\,dt
+\]
+
+\bigskip
+
+En excitation MLI, le champ excitateur $H(t)$ et l'induction magn\'etique $B(t)$ se d\'ecomposent en une composante fondamentale et une composante haute fr\'equence (li\'ee au d\'ecoupage MLI) :
+
+
+\[
+H(t) = H_{\text{fond}}(t) + H_{\text{HF}}(t), \qquad \frac{dB(t)}{dt} = \frac{dB_{\text{fond}}(t)}{dt} + \frac{dB_{\text{HF}}(t)}{dt}
+\]
+
+\bigskip
+
+En substituant ces expressions dans l'int\'egrale de $w_m$ et en d\'eveloppant, on obtient :
+
+
+\[
+\begin{split}
+w_m &= \underbrace{\frac{1}{\rho}\int_{0}^{T_1} H_{\text{fond}}(t)\,\frac{dB_{\text{fond}}(t)}{dt}\,dt}_{\text{partie fondamentale}}
++ \underbrace{\frac{1}{\rho}\int_{0}^{T_1} H_{\text{HF}}(t)\,\frac{dB_{\text{HF}}(t)}{dt}\,dt}_{\text{partie HF}} \\
+&\quad + \underbrace{\frac{1}{\rho}\int_{0}^{T_1} H_{\text{fond}}(t)\,\frac{dB_{\text{HF}}(t)}{dt}\,dt
++ \frac{1}{\rho}\int_{0}^{T_1} H_{\text{HF}}(t)\,\frac{dB_{\text{fond}}(t)}{dt}\,dt}_{\text{termes crois\'es}}
+\end{split}
+\]
+
+\bigskip
+
+Les termes crois\'es \'etant n\'egligeables, l'\'energie massique par 
+cycle s'approxime par la somme de deux contributions :
+
+\[
+w_m \approx w_{m,\text{fond}} + w_{m,\text{HF}}
+\]
+
+\bigskip
+
+Les pertes massiques liées à l'harmonique du signal fondamental sont littéralement les pertes sinus, constantes, qu'on obtient losqu'on exite le métal avec un sinus pur, intéressons nous plûtot à la forme de $w_{m,HF}$. 
+
+\bigskip
+
+Sur une p\'eriode de d\'ecoupage $T_p = \frac{1}{f_p}$ (avec $f_p \gg f_1$) d'une MLI de rapport cyclique $\alpha(t) = \frac{1}{2}\left[1 + m_a\sin(\omega_1 t)\right]$, la tension haute fr\'equence pendant la conduction $\alpha(t)T_p$ vaut :
+\[
+v_{\text{HF}}(t) = V_{\text{dc}}\left[1 - m_a\sin(\omega_1 t)\right]
+\]
+
+\bigskip
+
+On définit à présent l'amplitude crête à crête de $B_{HF}(t)$ par $\Delta B_p(t)$, qui correspond à la hauteur des triangles haute fréquence qu'on apperçoit dans le signal du champ d'induction après une exitation MLI. 
+Elle vaut alors, sur une p\'eriode de d\'ecoupage :
+
+\bigskip
+
+\[
+\Delta B_p(t) \approx \frac{v_{\text{HF}}(t)\,\alpha(t)T_p}{N_2 S} = \frac{V_{\text{dc}} T_p}{2 N_2 S}\left[1 - m_a^2\sin^2(\omega_1 t)\right]
+\]
+
+
+\newpage
+
+Si on considère ensuite un modèle de pertes dynamique pour ces boucles mineures : 
+
+\[
+P_{HF}\propto (\frac{dB}{dt})^2 = \frac{\Delta B_p^2}{T_p^2}
+\]
+
+\bigskip
+
+La contribution des ces pertes sur une p\'eriode fondamentale $T_1$ s'\'ecrit alors :
+\begin{align*}
+w_{m,\text{HF}} &\propto \frac{1}{T_p^2}\int_{0}^{T_1} \Delta B_p(t)^2\,dt
+\\  
+&\propto \frac{V_{\text{dc}}^2}{4 N_2^2 S^2}\int_{0}^{T_1} \left[1 - 2m_a^2\sin^2(\omega_1 t) + m_a^4\sin^4(\omega_1 t)\right]dt
+\\
+&= K_{\text{HF}}\,V_{\text{dc}}^2\left(1 - m_a^2 + \frac{3}{8}m_a^4\right)
+\end{align*}
+
+\bigskip
+
+o\`u $K_{\text{HF}}$ regroupe les constantes g\'eom\'etriques et mat\'eriaux.
+
+\bigskip
+
+En exprimant $V_{\text{dc}} = \frac{V_{\text{fond}}}{m_a}$ on obtient :
+\[\boxed{
+w_{m,\text{HF}} = K_{\text{HF}}V_{\text{fond}}^2\,\frac{1 - m_a^2 + \frac{3}{8}m_a^4}{m_a^2}}
+\]
+
+\bigskip
+
+Si on trace l'allure en unité arbitraire de cette fonction de $m_a$, on obtient : 
+
+\bigskip
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{allure_pertes_ma.png}
+    \caption{Allure des pertes massiques en fonction de $m_a$}
+    \label{fig:placeholder}
+\end{figure}
+
+\bigskip
+
+Ce qui veut dire que plus $m_a$ diminue, plus ces pertes constantes haute fréquences vont s'agrandir. Nous pouvons vérifier qualitativemetn ce résultat, car jusqu'à présent les seules mesures prises étaient pour $m_a=0,95$
+
+
+\newpage
+
+\subsection{Mesures avec variation du coefficient $m_a$}
+
+\bigskip
+
+En reproduisant le même protocole que pour les mesures avec $m_a = 0,95$, mais en le diminuant progressivement, on obtient les courbes suivantes :
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{courbe_mf_1T_50Hz_ma_080.png}
+    \caption{Energie massique perdue pour $m_a=0,8$}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{courbe_mf_1T_50Hz_ma_065.png}
+    \caption{Energie massique perdue pour $m_a=0,65$}
+    \label{fig:placeholder}
+\end{figure}
+
+\bigskip
+
+Là ou pour $m_a=0,95$ on avait une valeur en haute fréquence des pertes MLI à $34~mJ.kg^{-1}$, on a à présent pour $m_a=0,8$ $37~mJ.kg^{-1}$ et pour $m_a=0,65$ $41~mJ.kg^{-1}$.
+
+\bigskip
+
+Ce comportement correspond totalement à ce que l'explication théorique des pertes nous prévoyait. 
+
 \end{document}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=1.10\linewidth]{courbe_mf_1T_50Hz_ma_080.png}
+    \caption{Energie massique perdue pour $m_a=0,8$}
+    \label{fig:placeholder}
+    \end{minipage}
+    \vspace{0.5cm}
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=1.10\linewidth]{courbe_mf_1T_50Hz_ma_065.png}
+    \caption{Energie massique perdue pour $m_a=0,65$}
+    \label{fig:placeholder}
+    \end{minipage}
+\end{figure}
